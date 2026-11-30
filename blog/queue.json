@@ -1,0 +1,24 @@
+{
+  "site": "https://maxrem-tomsk.ru",
+  "updated": "2026-11-30",
+  "awaiting": [
+    {
+      "slug": "posudomoechnaya-mashina-ne-slivaet-vodu",
+      "path": "articles/posudomoechnaya-mashina-ne-slivaet-vodu.md",
+      "title": "Посудомоечная машина не сливает воду: что проверить самому и когда нужен мастер",
+      "description": "Посудомоечная машина не сливает воду или показывает ошибку: проверяем фильтр, шланг, сифон и помпу, разбираем симптомы и понимаем, когда нужен мастер в Томске.",
+      "reading_time": "10 мин чтения",
+      "preview_url": "https://maxrem-tomsk.ru/blog/preview/c49d19626cce/posudomoechnaya-mashina-ne-slivaet-vodu/"
+    },
+    {
+      "slug": "stiralnaya-mashina-ne-slivaet-vodu",
+      "path": "articles/stiralnaya-mashina-ne-slivaet-vodu.md",
+      "title": "Стиральная машина не сливает воду: что проверить самому и когда вызывать мастера",
+      "description": "Стиральная машина не сливает воду: пошагово проверяем фильтр, шланг, сифон и помпу, смотрим на симптомы и понимаем, когда пора вызывать мастера в Томске.",
+      "reading_time": "10 мин чтения",
+      "preview_url": "https://maxrem-tomsk.ru/blog/preview/e37449122c92/stiralnaya-mashina-ne-slivaet-vodu/"
+    }
+  ],
+  "scheduled": [],
+  "published": []
+}

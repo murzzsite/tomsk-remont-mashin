@@ -206,3 +206,9 @@ p{margin:0}
   .wave,.sticker{animation:none}
   .card.swap > *{animation:none}
 }
+
+/* согласие в форме */
+.agree{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:14px;line-height:1.45;color:var(--mute)}
+.agree input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent)}
+.agree a{color:var(--ink)}
+.agree.is-error{color:var(--accent)}

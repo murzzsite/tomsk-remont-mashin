@@ -173,6 +173,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/H6CECL5EM7'
 
   /* форма -> Worker */
   const form = $('#leadForm');
+  $('input[name="consent"]', form)?.addEventListener('change', e => { if (e.target.checked) $('.agree', form)?.classList.remove('is-error'); });
   form?.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = $('button[type="submit"]', form);
@@ -189,6 +190,15 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/H6CECL5EM7'
       setTimeout(() => { label.textContent = orig; }, 2500);
       return;
     }
+    const agree = $('.agree', form);
+    if (!payload.consent) {
+      agree?.classList.add('is-error');
+      label.textContent = 'Отметьте согласие на обработку данных';
+      setTimeout(() => { label.textContent = orig; }, 3000);
+      return;
+    }
+    agree?.classList.remove('is-error');
+    delete payload.consent;
     const opt = sel.options[sel.selectedIndex];
     payload.price_со_скидкой = opt?.dataset.price || '';
     payload.source = 'Лендинг: ремонт машин, Томск';

@@ -3,30 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Политика конфиденциальности — Maxrem, Томск</title>
-<meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;800&display=swap" rel="stylesheet">
+<title>Политика конфиденциальности | Maxrem, Томск</title>
+<meta name="description" content="Политика обработки персональных данных на сайте Maxrem: какие данные собираются в форме заявки, зачем, как долго хранятся и как их удалить.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://maxrem-tomsk.ru/privacy.html">
+<meta name="theme-color" content="#f4f8f9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230f6577'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23dcebf0'/%3E%3Cpath d='M7 17q4.5-4 9 0t9 0v3a9 9 0 0 1-18 0z' fill='%23d9400b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <style>
-body{margin:0;background:#f4f8f9;color:#0c1a23;font:18px/1.6 'Onest',system-ui,sans-serif;padding:48px 16px}
-main{max-width:720px;margin:0 auto}
-h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 32px}
-h2{font-weight:800;font-size:24px;margin:36px 0 10px}
-a{color:#d9400b}
+.lbar{background:#fff;border-bottom:1px solid #cfdde3}
+.lbar__in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:8px var(--gut)}
+.legal{max-width:780px;margin:0 auto;padding:clamp(32px,6vw,64px) var(--gut) 96px}
+.legal h1{font-size:clamp(32px,5vw,56px);margin:0 0 18px}
+.legal h2{font-size:clamp(20px,2vw,26px);line-height:1.15;margin:34px 0 10px}
+.legal p,.legal li{margin:0 0 10px}
+.legal ul{padding-left:22px;margin:0 0 10px}
+.legal a{color:var(--accent)}
 </style>
 </head>
 <body>
-<main>
-<h1>Политика конфиденциальности</h1>
-<p>Оператор персональных данных: сервис ремонта стиральных и посудомоечных машин «Maxrem», Томск. Томск, Урманская, 3. Связь: +7 (996) 637-63-97.</p>
-<h2>Какие данные собираем</h2>
-<p>Имя, телефон, тип обращения (для дома или для организации), выбранная услуга и комментарий, которые вы вводите в форме на сайте.</p>
-<h2>Зачем</h2>
-<p>Чтобы связаться с вами и договориться о ремонте. Данные не используются в других целях и не передаются третьим лицам, кроме сервисов, необходимых для доставки заявки (Telegram).</p>
-<h2>Как хранятся</h2>
-<p>Заявка пересылается оператору в мессенджер и хранится не дольше, чем нужно для ответа на обращение.</p>
-<h2>Ваши права</h2>
-<p>Вы можете запросить удаление или уточнение данных, связавшись с оператором по телефону на сайте.</p>
-<p><a href="index.html">Вернуться на сайт</a></p>
+<!-- ТРЕБУЕТСЯ ОТ КЛИЕНТА: форма собственности (ИП / самозанятый / ООО) и ИНН оператора. В чате их нет, цифры не выдумываем. После получения заменить строку «Реквизиты» в разделе 1 и в подвале главной. -->
+<header class="lbar">
+  <div class="lbar__in">
+    <a class="logo" href="index.html" aria-label="Maxrem, на главную">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0f6577"/><circle cx="16" cy="16" r="9" fill="#dcebf0"/><path d="M7 17q4.5-4 9 0t9 0v3a9 9 0 0 1-18 0z" fill="#d9400b" opacity=".9"/></svg>
+      <span>Maxrem</span>
+    </a>
+    <a class="btn btn--small" href="index.html">На сайт</a>
+  </div>
+</header>
+<main class="legal">
+  <h1>Политика конфиденциальности</h1>
+  <p>Дата публикации: 30 ноября 2026 года.</p>
+
+  <h2>1. Кто обрабатывает данные</h2>
+  <p>Оператор персональных данных: Maxrem, Герасименок Максим Сергеевич. Томск, Урманская, 3. Телефон: <a href="tel:+79966376397">+7 (996) 637-63-97</a>, Telegram <a href="https://t.me/Maxim_772" rel="noopener">@Maxim_772</a>.</p>
+  <p>Реквизиты: ИНН и форма указываются по запросу в Telegram @Maxim_772.</p>
+
+  <h2>2. Какие данные мы получаем</h2>
+  <ul>
+    <li>имя и телефон, которые вы указываете в форме заявки;</li>
+    <li>тип обращения (для дома или для организации), выбранная услуга и комментарий, если вы его оставите;</li>
+    <li>технические данные, которые любой сайт получает при обращении: IP-адрес, тип браузера и устройства.</li>
+  </ul>
+  <p>Не вносите в форму лишние данные: для заказа ремонта нужны только имя и телефон.</p>
+
+  <h2>3. Для чего мы их используем</h2>
+  <p>Только чтобы перезвонить по заявке, уточнить, что случилось с машиной, и договориться о ремонте. Данные не продаются и не используются для рассылок без вашего согласия.</p>
+
+  <h2>4. Основание и согласие</h2>
+  <p>Обработка выполняется с вашего согласия, которое вы даёте, отметив галочку рядом с кнопкой отправки заявки. Без галочки форма не отправляется. Согласие можно отозвать в любой момент.</p>
+
+  <h2>5. Кому передаются данные</h2>
+  <p>Заявка доставляется оператору через сервис пересылки заявок (Cloudflare Workers) и мессенджер Telegram. Сайт размещён на GitHub Pages, шрифты загружаются с Google Fonts: эти сервисы могут получать технические данные о вашем посещении по собственным правилам. Серверы части этих сервисов находятся за пределами России. Иным третьим лицам данные не передаются, кроме случаев, прямо предусмотренных законом.</p>
+
+  <h2>6. Сроки хранения</h2>
+  <p>Данные хранятся не дольше, чем нужно для ответа на обращение и выполнения ремонта, затем удаляются или обезличиваются.</p>
+
+  <h2>7. Файлы cookie</h2>
+  <p>Сайт не использует рекламные и аналитические cookie. В браузере сохраняется только служебная отметка о том, что вы закрыли уведомление о cookie. Cookie можно отключить в настройках браузера, сайт продолжит работать. Если на сайте появится аналитика, этот раздел будет обновлён.</p>
+
+  <h2>8. Ваши права</h2>
+  <p>Вы вправе запросить уточнение, блокирование или удаление своих данных и отозвать согласие. Для этого напишите в Telegram <a href="https://t.me/Maxim_772" rel="noopener">@Maxim_772</a> или позвоните по телефону на сайте.</p>
+
+  <p><a href="index.html">Вернуться на сайт</a></p>
 </main>
+<script src="cookie.js" defer></script>
 </body>
 </html>

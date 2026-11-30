@@ -1,0 +1,37 @@
+{
+  "siteName": "Maxrem",
+  "siteUrl": "https://maxrem-tomsk.ru",
+  "lang": "ru",
+  "repo": "murzzsite/tomsk-remont-mashin",
+  "ref": "H6CECL5EM7",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Статьи Maxrem о ремонте стиральных и посудомоечных машин в Томске: причины поломок, что проверить самому, когда нужен мастер.",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Maxrem",
+    "jobTitle": "Ремонт стиральных и посудомоечных машин, Томск",
+    "type": "LocalBusiness"
+  },
+  "ctaTitle": "Остались вопросы?",
+  "ctaText": "Оставьте заявку, мастер перезвонит и подскажет следующий шаг. На первый заказ действует скидка 20%.",
+  "ctaButton": "Оставить заявку",
+  "ctaUrl": "/#order",
+  "disclaimer": "",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/presentation.html"
+  ],
+  "indexNowKey": "aaa8e5ed8d2cff2034b8f1f1b04f0fe4",
+  "previewSecret": "271f54f0f90c3e91",
+  "theme": {
+    "accent": "var(--accent)",
+    "bg": "var(--bg)",
+    "surface": "var(--mk-surface)",
+    "ink": "var(--ink)",
+    "accent-soft": "color-mix(in srgb, var(--accent) 10%, #ffffff)"
+  }
+}
