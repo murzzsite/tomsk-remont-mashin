@@ -118,6 +118,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/H6CECL5EM7'
   const sel = $('#service');
   const totalEl = $('#total');
   function updateTotal() {
+    if (!sel || !totalEl) return;
     const opt = sel.options[sel.selectedIndex];
     const price = opt?.dataset.price;
     totalEl.innerHTML = price
