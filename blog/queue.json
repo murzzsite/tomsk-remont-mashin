@@ -1,7 +1,24 @@
 {
   "site": "https://maxrem-tomsk.ru",
   "updated": "2026-12-14",
-  "awaiting": [],
+  "awaiting": [
+    {
+      "slug": "posudomoechnaya-mashina-ne-greet-vodu",
+      "path": "articles/posudomoechnaya-mashina-ne-greet-vodu.md",
+      "title": "Посудомоечная машина не греет воду: как это заметить и что делать",
+      "description": "Посуда после цикла холодная, жирная и мокрая: что проверить самому в посудомоечной машине, когда виноват ТЭН и сколько стоит замена в Томске.",
+      "reading_time": "4 мин чтения",
+      "preview_url": "https://maxrem-tomsk.ru/blog/preview/ac2cc0762694/posudomoechnaya-mashina-ne-greet-vodu/"
+    },
+    {
+      "slug": "stiralnaya-mashina-ne-otzhimaet",
+      "path": "articles/stiralnaya-mashina-ne-otzhimaet.md",
+      "title": "Стиральная машина не отжимает: причины и что проверить до вызова мастера",
+      "description": "Бельё после стирки мокрое: проверяем программу, загрузку и слив, разбираем признаки износа амортизаторов и подшипников. Ремонт в Томске.",
+      "reading_time": "4 мин чтения",
+      "preview_url": "https://maxrem-tomsk.ru/blog/preview/7bc19ea11e2f/stiralnaya-mashina-ne-otzhimaet/"
+    }
+  ],
   "scheduled": [
     {
       "slug": "stiralnaya-mashina-ne-slivaet-vodu",
