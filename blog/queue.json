@@ -1,6 +1,6 @@
 {
   "site": "https://maxrem-tomsk.ru",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "awaiting": [
     {
       "slug": "posudomoechnaya-mashina-ne-greet-vodu",
@@ -16,14 +16,15 @@
       "slug": "stiralnaya-mashina-ne-otzhimaet",
       "title": "Стиральная машина не отжимает: причины и что проверить до вызова мастера",
       "date": "2026-12-22"
-    },
-    {
-      "slug": "stiralnaya-mashina-ne-slivaet-vodu",
-      "title": "Стиральная машина не сливает воду: что проверить самому и когда вызывать мастера",
-      "date": "2026-12-15"
     }
   ],
   "published": [
+    {
+      "slug": "stiralnaya-mashina-ne-slivaet-vodu",
+      "title": "Стиральная машина не сливает воду: что проверить самому и когда вызывать мастера",
+      "url": "https://maxrem-tomsk.ru/blog/stiralnaya-mashina-ne-slivaet-vodu/",
+      "date": "2026-12-15"
+    },
     {
       "slug": "posudomoechnaya-mashina-ne-slivaet-vodu",
       "title": "Посудомоечная машина не сливает воду: что проверить самому и когда нужен мастер",
