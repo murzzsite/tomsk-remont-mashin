@@ -1,49 +1,33 @@
 {
   "site": "https://maxrem-tomsk.ru",
   "updated": "2026-12-16",
-  "awaiting": [
+  "awaiting": [],
+  "scheduled": [
     {
       "slug": "posudomoechnaya-mashina-ne-greet-vodu",
-      "path": "articles/posudomoechnaya-mashina-ne-greet-vodu.md",
       "title": "Посудомоечная машина не греет воду: как это заметить и что делать",
-      "description": "Посуда после цикла холодная, жирная и мокрая: что проверить самому в посудомоечной машине, когда виноват ТЭН и сколько стоит замена в Томске.",
-      "reading_time": "4 мин чтения",
-      "preview_url": "https://maxrem-tomsk.ru/blog/preview/ac2cc0762694/posudomoechnaya-mashina-ne-greet-vodu/"
+      "date": "2026-12-25"
     },
     {
       "slug": "posudomoechnaya-mashina-ne-vklyuchaetsya",
-      "path": "articles/posudomoechnaya-mashina-ne-vklyuchaetsya.md",
       "title": "Посудомоечная машина не включается: проверки по порядку",
-      "description": "Посудомоечная машина не реагирует на кнопки: проверяем розетку, дверцу, защиту от детей и понимаем, когда нужен мастер в Томске.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://maxrem-tomsk.ru/blog/preview/7524c37e616c/posudomoechnaya-mashina-ne-vklyuchaetsya/"
+      "date": "2026-12-28"
     },
     {
       "slug": "posudomoechnaya-mashina-techet",
-      "path": "articles/posudomoechnaya-mashina-techet.md",
       "title": "Посудомоечная машина течёт: первые действия и причины",
-      "description": "Вода под посудомоечной машиной: что сделать сразу, что проверить самому и сколько стоит устранение течи в Томске.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://maxrem-tomsk.ru/blog/preview/41a96474138f/posudomoechnaya-mashina-techet/"
+      "date": "2026-12-31"
     },
     {
       "slug": "stiralnaya-mashina-gremit-pri-otzhime",
-      "path": "articles/stiralnaya-mashina-gremit-pri-otzhime.md",
       "title": "Стиральная машина гремит и прыгает при отжиме: в чём дело",
-      "description": "Почему стиральная машина стучит и гудит на отжиме: перегруз, установка, амортизаторы и подшипники. Что проверить и цены в Томске.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://maxrem-tomsk.ru/blog/preview/a161a26f7d9d/stiralnaya-mashina-gremit-pri-otzhime/"
+      "date": "2027-01-03"
     },
     {
       "slug": "stiralnaya-mashina-ne-greet-vodu",
-      "path": "articles/stiralnaya-mashina-ne-greet-vodu.md",
       "title": "Стиральная машина не греет воду: как понять и что делать",
-      "description": "Бельё после горячей стирки холодное и плохо отстирано: что проверить самому, когда виноват ТЭН и сколько стоит замена в Томске.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://maxrem-tomsk.ru/blog/preview/0afe4bb57bf4/stiralnaya-mashina-ne-greet-vodu/"
-    }
-  ],
-  "scheduled": [
+      "date": "2027-01-06"
+    },
     {
       "slug": "stiralnaya-mashina-ne-otzhimaet",
       "title": "Стиральная машина не отжимает: причины и что проверить до вызова мастера",
