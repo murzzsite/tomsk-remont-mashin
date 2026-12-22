@@ -1,6 +1,6 @@
 {
   "site": "https://maxrem-tomsk.ru",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "awaiting": [],
   "scheduled": [
     {
@@ -27,14 +27,15 @@
       "slug": "stiralnaya-mashina-ne-greet-vodu",
       "title": "Стиральная машина не греет воду: как понять и что делать",
       "date": "2027-01-06"
-    },
-    {
-      "slug": "stiralnaya-mashina-ne-otzhimaet",
-      "title": "Стиральная машина не отжимает: причины и что проверить до вызова мастера",
-      "date": "2026-12-22"
     }
   ],
   "published": [
+    {
+      "slug": "stiralnaya-mashina-ne-otzhimaet",
+      "title": "Стиральная машина не отжимает: причины и что проверить до вызова мастера",
+      "url": "https://maxrem-tomsk.ru/blog/stiralnaya-mashina-ne-otzhimaet/",
+      "date": "2026-12-22"
+    },
     {
       "slug": "stiralnaya-mashina-ne-slivaet-vodu",
       "title": "Стиральная машина не сливает воду: что проверить самому и когда вызывать мастера",
