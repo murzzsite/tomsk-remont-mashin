@@ -1,13 +1,8 @@
 {
   "site": "https://maxrem-tomsk.ru",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "posudomoechnaya-mashina-ne-greet-vodu",
-      "title": "Посудомоечная машина не греет воду: как это заметить и что делать",
-      "date": "2026-12-25"
-    },
     {
       "slug": "posudomoechnaya-mashina-ne-vklyuchaetsya",
       "title": "Посудомоечная машина не включается: проверки по порядку",
@@ -30,6 +25,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "posudomoechnaya-mashina-ne-greet-vodu",
+      "title": "Посудомоечная машина не греет воду: как это заметить и что делать",
+      "url": "https://maxrem-tomsk.ru/blog/posudomoechnaya-mashina-ne-greet-vodu/",
+      "date": "2026-12-25"
+    },
     {
       "slug": "stiralnaya-mashina-ne-otzhimaet",
       "title": "Стиральная машина не отжимает: причины и что проверить до вызова мастера",
