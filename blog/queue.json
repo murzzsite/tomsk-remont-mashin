@@ -1,13 +1,8 @@
 {
   "site": "https://maxrem-tomsk.ru",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "posudomoechnaya-mashina-ne-vklyuchaetsya",
-      "title": "Посудомоечная машина не включается: проверки по порядку",
-      "date": "2026-12-28"
-    },
     {
       "slug": "posudomoechnaya-mashina-techet",
       "title": "Посудомоечная машина течёт: первые действия и причины",
@@ -25,6 +20,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "posudomoechnaya-mashina-ne-vklyuchaetsya",
+      "title": "Посудомоечная машина не включается: проверки по порядку",
+      "url": "https://maxrem-tomsk.ru/blog/posudomoechnaya-mashina-ne-vklyuchaetsya/",
+      "date": "2026-12-28"
+    },
     {
       "slug": "posudomoechnaya-mashina-ne-greet-vodu",
       "title": "Посудомоечная машина не греет воду: как это заметить и что делать",
