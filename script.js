@@ -1,5 +1,28 @@
 const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/H6CECL5EM7';
 
+// Only attribute a lead to one of this site's published checklist links.
+// Do not forward visitor-supplied query strings or store identifiers.
+function tagChecklistLead(lead) {
+  const params = new URLSearchParams(location.search);
+  const one = key => params.getAll(key).length === 1 ? params.get(key) : '';
+  if (one('utm_campaign') !== 'start27') return;
+  const labels = new Map([
+    ["max_1/channel", "MAX · Семейная афиша Томск. Куда пойти с детьми"],
+    ["max_2/channel", "MAX · Нескучный Томск · Афиша"],
+    ["max_3/channel", "MAX · Томск Афиша Сегодня"],
+    ["max_4/channel", "MAX · Мой Томск · Афиша"],
+    ["max_5/channel", "MAX · Своими руками · Дом и дача"],
+    ["qr/offline", "QR-код"],
+    ["vk/post", "ВКонтакте"],
+    ["partner/referral", "Партнёр"],
+    ["maps/profile", "Карты"],
+    ["message/reply", "Личное сообщение"],
+    ["checklist/referral", "Памятка без метки площадки"]
+  ]);
+  const channel = labels.get(one('utm_source') + '/' + one('utm_medium'));
+  if (channel) lead['Метка источника'] = channel;
+}
+
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
@@ -206,6 +229,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/H6CECL5EM7'
     btn.disabled = true;
     label.textContent = 'Отправляем...';
     try {
+      tagChecklistLead(payload);
       const resp = await fetch(LEAD_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
