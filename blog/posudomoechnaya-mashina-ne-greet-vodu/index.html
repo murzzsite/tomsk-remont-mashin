@@ -25,7 +25,6 @@
 <link rel="stylesheet" href="/motion.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Посудомоечная машина не греет воду: как это заметить и что делать","description":"Посуда после цикла холодная, жирная и мокрая: что проверить самому в посудомоечной машине, когда виноват ТЭН и сколько стоит замена в Томске.","inLanguage":"ru","datePublished":"2026-12-25","dateModified":"2026-12-25","mainEntityOfPage":"https://maxrem-tomsk.ru/blog/posudomoechnaya-mashina-ne-greet-vodu/","author":{"@type":"LocalBusiness","name":"Maxrem"},"publisher":{"@type":"Organization","name":"Maxrem","url":"https://maxrem-tomsk.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://maxrem-tomsk.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://maxrem-tomsk.ru/blog/"},{"@type":"ListItem","position":3,"name":"Посудомоечная машина не греет воду: как это заметить и что делать","item":"https://maxrem-tomsk.ru/blog/posudomoechnaya-mashina-ne-greet-vodu/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Как понять, что посудомойка не греет воду?","acceptedAnswer":{"@type":"Answer","text":"После обычной программы посуда и стенки камеры холодные, жир не смылся, таблетка или порошок растворились не до конца, сушка не работает как раньше."}},{"@type":"Question","name":"Всегда ли виноват ТЭН?","acceptedAnswer":{"@type":"Answer","text":"Нет. Нагрева может не быть из-за программы без высокой температуры, проблем с подачей воды, датчиков или электроники. Причину показывает диагностика."}},{"@type":"Question","name":"Сколько стоит замена ТЭНа посудомоечной машины?","acceptedAnswer":{"@type":"Answer","text":"По прайсу Maxrem 3 500 ₽, со скидкой 20% на первый заказ 2 800 ₽."}},{"@type":"Question","name":"Можно ли заменить ТЭН самостоятельно?","acceptedAnswer":{"@type":"Answer","text":"Это работа с водой и электричеством. Ошибка в подключении грозит протечкой или ударом током, поэтому замену лучше доверить мастеру."}}]}</script>
@@ -138,7 +137,35 @@
   <p><a href="/presentation.html">Цены на ремонт и скидка</a></p>
   <p><a href="/privacy.html">Политика конфиденциальности</a> · © <span id="year">2026</span></p>
 </footer>
-<script src="/script.js" defer></script>
+<script>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const bar = document.getElementById('header');
+  const menu = document.getElementById('nav');
+  const toggle = document.getElementById('burger');
+  if (!bar || !menu || !toggle) return;
+  toggle.setAttribute('aria-controls', menu.id);
+  const reflectScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8 || menu.classList.contains('is-open'));
+  function setOpen(open) {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.classList.toggle('is-open', open);
+    reflectScroll();
+  }
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.addEventListener('scroll', reflectScroll, {passive:true});
+  window.addEventListener('pageshow', () => setOpen(false));
+  reflectScroll();
+})();
+</script>
 
 
 </body>

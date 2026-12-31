@@ -25,7 +25,6 @@
 <link rel="stylesheet" href="/motion.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Стиральная машина не сливает воду: что проверить самому и когда вызывать мастера","description":"Стиральная машина не сливает воду: пошагово проверяем фильтр, шланг, сифон и помпу, смотрим на симптомы и понимаем, когда пора вызывать мастера в Томске.","inLanguage":"ru","datePublished":"2026-12-15","dateModified":"2026-12-15","mainEntityOfPage":"https://maxrem-tomsk.ru/blog/stiralnaya-mashina-ne-slivaet-vodu/","author":{"@type":"LocalBusiness","name":"Maxrem"},"publisher":{"@type":"Organization","name":"Maxrem","url":"https://maxrem-tomsk.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://maxrem-tomsk.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://maxrem-tomsk.ru/blog/"},{"@type":"ListItem","position":3,"name":"Стиральная машина не сливает воду: что проверить самому и когда вызывать мастера","item":"https://maxrem-tomsk.ru/blog/stiralnaya-mashina-ne-slivaet-vodu/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Почему стиральная машина не сливает воду, хотя барабан крутится?","acceptedAnswer":{"@type":"Answer","text":"Чаще всего причина в засоре: забит фильтр, сливной шланг или сифон. Если засора нет, подозрение падает на сливную помпу, датчик уровня или плату управления. Проверку лучше начинать с фильтра."}},{"@type":"Question","name":"Можно ли открыть дверцу, если в барабане осталась вода?","acceptedAnswer":{"@type":"Answer","text":"Обычно нет: дверца заблокирована, пока в баке есть вода. Сначала слейте воду через аварийный шланг или фильтр, потом дверца откроется. Не вырывайте ручку силой, можно сломать замок."}},{"@type":"Question","name":"Как понять, что вышла из строя именно помпа?","acceptedAnswer":{"@type":"Answer","text":"Если фильтр и шланг чистые, а машина по-прежнему не сливает, при этом вы не слышите ни гула, ни щелчков помпы или слышите гул без слива, велика вероятность, что дело в помпе. Точный диагноз ставит мастер после осмотра."}},{"@type":"Question","name":"Сколько стоит замена сливной помпы стиральной машины в Томске?","acceptedAnswer":{"@type":"Answer","text":"По прайсу Maxrem замена сливной помпы в стиральной машине стоит 2 500 ₽, со скидкой 20% на первый заказ 2 000 ₽. Точную сумму мастер называет после осмотра."}},{"@type":"Question","name":"Стоит ли пытаться чинить самому?","acceptedAnswer":{"@type":"Answer","text":"Чистить фильтр и проверять шланг можно: это безопасно, если отключить машину от сети. Разбирать корпус и менять помпу без опыта не стоит: можно повредить проводку или получить течь."}}]}</script>
@@ -167,7 +166,35 @@
   <p><a href="/presentation.html">Цены на ремонт и скидка</a></p>
   <p><a href="/privacy.html">Политика конфиденциальности</a> · © <span id="year">2026</span></p>
 </footer>
-<script src="/script.js" defer></script>
+<script>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const bar = document.getElementById('header');
+  const menu = document.getElementById('nav');
+  const toggle = document.getElementById('burger');
+  if (!bar || !menu || !toggle) return;
+  toggle.setAttribute('aria-controls', menu.id);
+  const reflectScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8 || menu.classList.contains('is-open'));
+  function setOpen(open) {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.classList.toggle('is-open', open);
+    reflectScroll();
+  }
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.addEventListener('scroll', reflectScroll, {passive:true});
+  window.addEventListener('pageshow', () => setOpen(false));
+  reflectScroll();
+})();
+</script>
 
 
 </body>

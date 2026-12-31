@@ -25,7 +25,6 @@
 <link rel="stylesheet" href="/motion.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Посудомоечная машина течёт: первые действия и причины","description":"Вода под посудомоечной машиной: что сделать сразу, что проверить самому и сколько стоит устранение течи в Томске.","inLanguage":"ru","datePublished":"2026-12-31","dateModified":"2026-12-31","mainEntityOfPage":"https://maxrem-tomsk.ru/blog/posudomoechnaya-mashina-techet/","author":{"@type":"LocalBusiness","name":"Maxrem"},"publisher":{"@type":"Organization","name":"Maxrem","url":"https://maxrem-tomsk.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://maxrem-tomsk.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://maxrem-tomsk.ru/blog/"},{"@type":"ListItem","position":3,"name":"Посудомоечная машина течёт: первые действия и причины","item":"https://maxrem-tomsk.ru/blog/posudomoechnaya-mashina-techet/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что сделать сразу, если посудомойка потекла?","acceptedAnswer":{"@type":"Answer","text":"Отключить машину от сети, если это безопасно, перекрыть кран подачи воды и вытереть пол."}},{"@type":"Question","name":"Сколько стоит устранить течь?","acceptedAnswer":{"@type":"Answer","text":"По прайсу Maxrem 3 500 ₽, со скидкой 20% на первый заказ 2 800 ₽."}}]}</script>
@@ -111,7 +110,35 @@
   <p><a href="/presentation.html">Цены на ремонт и скидка</a></p>
   <p><a href="/privacy.html">Политика конфиденциальности</a> · © <span id="year">2026</span></p>
 </footer>
-<script src="/script.js" defer></script>
+<script>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const bar = document.getElementById('header');
+  const menu = document.getElementById('nav');
+  const toggle = document.getElementById('burger');
+  if (!bar || !menu || !toggle) return;
+  toggle.setAttribute('aria-controls', menu.id);
+  const reflectScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8 || menu.classList.contains('is-open'));
+  function setOpen(open) {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.classList.toggle('is-open', open);
+    reflectScroll();
+  }
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.addEventListener('scroll', reflectScroll, {passive:true});
+  window.addEventListener('pageshow', () => setOpen(false));
+  reflectScroll();
+})();
+</script>
 
 
 </body>

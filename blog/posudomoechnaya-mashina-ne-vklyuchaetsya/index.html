@@ -25,7 +25,6 @@
 <link rel="stylesheet" href="/motion.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Посудомоечная машина не включается: проверки по порядку","description":"Посудомоечная машина не реагирует на кнопки: проверяем розетку, дверцу, защиту от детей и понимаем, когда нужен мастер в Томске.","inLanguage":"ru","datePublished":"2026-12-28","dateModified":"2026-12-28","mainEntityOfPage":"https://maxrem-tomsk.ru/blog/posudomoechnaya-mashina-ne-vklyuchaetsya/","author":{"@type":"LocalBusiness","name":"Maxrem"},"publisher":{"@type":"Organization","name":"Maxrem","url":"https://maxrem-tomsk.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://maxrem-tomsk.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://maxrem-tomsk.ru/blog/"},{"@type":"ListItem","position":3,"name":"Посудомоечная машина не включается: проверки по порядку","item":"https://maxrem-tomsk.ru/blog/posudomoechnaya-mashina-ne-vklyuchaetsya/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Почему посудомойка горит индикаторами, но не запускается?","acceptedAnswer":{"@type":"Answer","text":"Проверьте, закрыта ли дверца до щелчка, не включена ли блокировка от детей или отложенный старт и открыт ли кран воды."}},{"@type":"Question","name":"Сколько стоит ремонт?","acceptedAnswer":{"@type":"Answer","text":"Ремонт посудомоечной машины по прайсу Maxrem от 3 000 ₽, со скидкой 20% на первый заказ от 2 400 ₽."}}]}</script>
@@ -113,7 +112,35 @@
   <p><a href="/presentation.html">Цены на ремонт и скидка</a></p>
   <p><a href="/privacy.html">Политика конфиденциальности</a> · © <span id="year">2026</span></p>
 </footer>
-<script src="/script.js" defer></script>
+<script>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const bar = document.getElementById('header');
+  const menu = document.getElementById('nav');
+  const toggle = document.getElementById('burger');
+  if (!bar || !menu || !toggle) return;
+  toggle.setAttribute('aria-controls', menu.id);
+  const reflectScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8 || menu.classList.contains('is-open'));
+  function setOpen(open) {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.classList.toggle('is-open', open);
+    reflectScroll();
+  }
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.addEventListener('scroll', reflectScroll, {passive:true});
+  window.addEventListener('pageshow', () => setOpen(false));
+  reflectScroll();
+})();
+</script>
 
 
 </body>

@@ -25,7 +25,6 @@
 <link rel="stylesheet" href="/motion.css">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Стиральная машина не отжимает: причины и что проверить до вызова мастера","description":"Бельё после стирки мокрое: проверяем программу, загрузку и слив, разбираем признаки износа амортизаторов и подшипников. Ремонт в Томске.","inLanguage":"ru","datePublished":"2026-12-22","dateModified":"2026-12-22","mainEntityOfPage":"https://maxrem-tomsk.ru/blog/stiralnaya-mashina-ne-otzhimaet/","author":{"@type":"LocalBusiness","name":"Maxrem"},"publisher":{"@type":"Organization","name":"Maxrem","url":"https://maxrem-tomsk.ru/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://maxrem-tomsk.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://maxrem-tomsk.ru/blog/"},{"@type":"ListItem","position":3,"name":"Стиральная машина не отжимает: причины и что проверить до вызова мастера","item":"https://maxrem-tomsk.ru/blog/stiralnaya-mashina-ne-otzhimaet/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Почему стиральная машина стирает, но не отжимает?","acceptedAnswer":{"@type":"Answer","text":"Частые причины простые: выбран режим без отжима, барабан перегружен или бельё сбилось в ком, вода не слилась. Если с этим всё в порядке, нужна диагностика."}},{"@type":"Question","name":"Можно ли пользоваться машиной, если она сильно гремит на отжиме?","acceptedAnswer":{"@type":"Answer","text":"Лучше остановить стирку. Сильный грохот и удары могут говорить об износе амортизаторов или подшипников, и при дальнейшей работе повреждения обычно растут."}},{"@type":"Question","name":"Сколько стоит замена подшипников в Томске?","acceptedAnswer":{"@type":"Answer","text":"По прайсу Maxrem 5 500 ₽, со скидкой 20% на первый заказ 4 400 ₽."}},{"@type":"Question","name":"Мастер приезжает на дом?","acceptedAnswer":{"@type":"Answer","text":"Да, мастер выезжает на дом. Технику также можно привезти по адресу: Томск, Урманская, 3."}}]}</script>
@@ -139,7 +138,35 @@
   <p><a href="/presentation.html">Цены на ремонт и скидка</a></p>
   <p><a href="/privacy.html">Политика конфиденциальности</a> · © <span id="year">2026</span></p>
 </footer>
-<script src="/script.js" defer></script>
+<script>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  const bar = document.getElementById('header');
+  const menu = document.getElementById('nav');
+  const toggle = document.getElementById('burger');
+  if (!bar || !menu || !toggle) return;
+  toggle.setAttribute('aria-controls', menu.id);
+  const reflectScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8 || menu.classList.contains('is-open'));
+  function setOpen(open) {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.classList.toggle('is-open', open);
+    reflectScroll();
+  }
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  window.addEventListener('scroll', reflectScroll, {passive:true});
+  window.addEventListener('pageshow', () => setOpen(false));
+  reflectScroll();
+})();
+</script>
 
 
 </body>
