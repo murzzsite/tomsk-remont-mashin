@@ -168,6 +168,14 @@
 <link rel="stylesheet" href="blog/blog.css">
 <link rel="alternate" type="application/rss+xml" title="Блог" href="feed.xml">
 <meta name="yandex-verification" content="daf5bcd3c1fa8b62">
+<style id="topic-style">
+#leadForm .from-article[hidden] {display:none}
+#leadForm .from-article {grid-column:1/-1;min-width:0;background:#e5f4f6;padding:15px 17px;border-radius:18px;text-align:left;color:var(--ink);font:inherit}
+#leadForm .from-article strong {font-weight:650;font-size:16px;line-height:1.35}
+#leadForm .from-article p {margin:5px 0 2px;max-width:49ch;font-size:16px;line-height:1.45;color:inherit}
+#leadForm .from-article button {font:inherit;font-weight:600;line-height:1.3;font-size:15px;color:#095563;background:none;cursor:pointer;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:4px;padding:6px 0;border:none;white-space:normal}
+#leadForm .from-article button:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+</style>
 </head>
 <body>
 
@@ -395,6 +403,7 @@
     <label class="field">Телефон
       <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required placeholder="+7 (___) ___-__-__">
     </label>
+    <div class="from-article" hidden data-topic-hint><strong>Похоже на ваш случай?</strong><p></p><button type="button">Добавить в комментарий</button></div>
     <label class="field">Комментарий
       <textarea name="comment" rows="3" placeholder="Модель машины, что случилось (по желанию)"></textarea>
     </label>
@@ -453,5 +462,75 @@
 <script src="script.js?v=2a21e80c61"></script>
 <script src="cookie.js" defer></script>
 <script src="motion.js" defer></script>
+<script id="article-topic">
+(() => {
+  function prepareTopic() {
+    const key = new URLSearchParams(location.search).getAll('topic');
+    if (location.hash !== '#order' || key.length !== 1) return;
+    const topics = {
+      "dw-leak": [
+            "Посудомоечная: ремонт",
+            "Посудомоечная машина протекает."
+      ],
+      "dw-power": [
+            "Посудомоечная: ремонт",
+            "Посудомоечная машина не включается."
+      ],
+      "dw-heat": [
+            "Посудомоечная: ремонт",
+            "Посудомоечная машина не нагревает воду."
+      ],
+      "dw-drain": [
+            "Посудомоечная: ремонт",
+            "Посудомоечная машина не сливает воду."
+      ],
+      "wm-spin": [
+            "Стиральная: ремонт",
+            "Стиральная машина не отжимает бельё."
+      ],
+      "wm-drain": [
+            "Стиральная: ремонт",
+            "Стиральная машина не сливает воду."
+      ],
+      "wm-noise": [
+            "Стиральная: ремонт",
+            "При отжиме стиральная машина гремит и сильно вибрирует."
+      ],
+      "wm-heat": [
+            "Стиральная: ремонт",
+            "Стиральная машина не нагревает воду."
+      ]
+};
+    if (!Object.prototype.hasOwnProperty.call(topics, key[0])) return;
+    const [service, phrase] = topics[key[0]];
+    const form = document.getElementById('leadForm');
+    const box = form?.querySelector('[data-topic-hint]');
+    const choice = form?.elements.namedItem('service');
+    const comment = form?.elements.namedItem('comment');
+    if (!box || !choice || !comment || choice.selectedIndex !== 0 || comment.value.trim()) return;
+    if (!Array.from(choice.options).some(option => option.value === service)) return;
+    choice.value = service;
+    choice.dispatchEvent(new Event('change', {bubbles:true}));
+    box.querySelector('p').textContent = phrase;
+    let active = true;
+    const refresh = () => { box.hidden = !active || service !== choice.value || comment.value.includes(phrase); };
+    box.querySelector('button').addEventListener('click', () => {
+      if (choice.value !== service || comment.value.includes(phrase)) return;
+      const prefix = comment.value && !comment.value.endsWith('\n') ? '\n' : '';
+      comment.value += prefix + phrase;
+      comment.dispatchEvent(new Event('input',{bubbles:true}));
+      comment.focus();
+      comment.setSelectionRange(comment.value.length, comment.value.length);
+    });
+    choice.addEventListener('change', refresh);
+    comment.addEventListener('input', refresh);
+    document.addEventListener('click', () => queueMicrotask(refresh));
+    form.addEventListener('reset', () => { active = false; box.hidden = true; });
+    refresh();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prepareTopic, {once:true});
+  else prepareTopic();
+})();
+</script>
 </body>
 </html>
