@@ -1,13 +1,8 @@
 {
   "site": "https://maxrem-tomsk.ru",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "posudomoechnaya-mashina-techet",
-      "title": "Посудомоечная машина течёт: первые действия и причины",
-      "date": "2026-12-31"
-    },
     {
       "slug": "stiralnaya-mashina-gremit-pri-otzhime",
       "title": "Стиральная машина гремит и прыгает при отжиме: в чём дело",
@@ -20,6 +15,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "posudomoechnaya-mashina-techet",
+      "title": "Посудомоечная машина течёт: первые действия и причины",
+      "url": "https://maxrem-tomsk.ru/blog/posudomoechnaya-mashina-techet/",
+      "date": "2026-12-31"
+    },
     {
       "slug": "posudomoechnaya-mashina-ne-vklyuchaetsya",
       "title": "Посудомоечная машина не включается: проверки по порядку",
