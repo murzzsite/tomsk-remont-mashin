@@ -198,51 +198,85 @@ function tagChecklistLead(lead) {
   /* форма -> Worker */
   const form = $('#leadForm');
   $('input[name="consent"]', form)?.addEventListener('change', e => { if (e.target.checked) $('.agree', form)?.classList.remove('is-error'); });
+  let leadPending = false;
+  const leadFeedback = document.getElementById('leadFormStatus');
+  function showLeadStatus(message, field, fallback) {
+    if (!leadFeedback) return;
+    leadFeedback.hidden = !message;
+    leadFeedback.textContent = message;
+    if (fallback) {
+      const link = document.createElement('a');
+      link.href = fallback.href;
+      link.textContent = fallback.label;
+      link.style.cssText = 'display:inline-block;padding:8px 0;color:inherit;text-decoration:underline;text-underline-offset:3px';
+      if (link.protocol === 'https:') {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      leadFeedback.append(document.createElement('br'), link);
+    }
+    if (field) {
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+    }
+  }
+  form?.addEventListener('input', e => {
+    e.target.removeAttribute('aria-invalid');
+    if (!leadPending) showLeadStatus('');
+  });
   form?.addEventListener('submit', async e => {
     e.preventDefault();
-    const btn = $('button[type="submit"]', form);
+    if (leadPending) return;
+    const btn = form.querySelector('button[type="submit"]');
     const label = $('span', btn);
     const orig = label.textContent;
-    const fd = new FormData(form);
-    const payload = {};
-    fd.forEach((v, k) => { payload[k] = v; });
+    const payload = Object.fromEntries(new FormData(form));
     if (payload._gotcha) return;
-    delete payload._gotcha;
-    const phoneDigits = (payload.phone || '').replace(/\D/g, '');
-    if (!payload.name?.trim() || phoneDigits.length < 11) {
-      label.textContent = 'Проверьте имя и телефон';
-      setTimeout(() => { label.textContent = orig; }, 2500);
-      return;
+    const fields = form.elements;
+    const contact = (payload.phone || '').trim();
+    const digits = contact.replace(/\D/g, '');
+    const validPhone = /^[+\d][\d ()-]*$/.test(contact) && digits.length === 11;
+    payload.name = (payload.name || '').trim();
+    if (!payload.name) return showLeadStatus('Укажите, как к вам обращаться.', fields.namedItem('name'));
+    if (!validPhone) return showLeadStatus('Укажите номер телефона полностью.', fields.namedItem('phone'));
+    payload.phone = contact;
+    if (!fields.namedItem('consent').checked) {
+      return showLeadStatus('Для отправки заявки отметьте согласие на обработку персональных данных.', fields.namedItem('consent'));
     }
-    const agree = $('.agree', form);
-    if (!payload.consent) {
-      agree?.classList.add('is-error');
-      label.textContent = 'Отметьте согласие на обработку данных';
-      setTimeout(() => { label.textContent = orig; }, 3000);
-      return;
-    }
-    agree?.classList.remove('is-error');
     delete payload.consent;
+    delete payload._gotcha;
     const opt = sel.options[sel.selectedIndex];
     payload.price_со_скидкой = opt?.dataset.price || '';
     payload.source = 'Лендинг: ремонт машин, Томск';
+    leadPending = true;
     btn.disabled = true;
-    label.textContent = 'Отправляем...';
+    label.textContent = 'Отправляем…';
+    showLeadStatus('');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
       tagChecklistLead(payload);
-      const resp = await fetch(LEAD_ENDPOINT, {
+      const response = await fetch(LEAD_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify(payload),
       });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      label.textContent = 'Заявка отправлена. Перезвоним!';
-      form.reset(); updateTotal();
-    } catch (err) {
-      console.error(err);
-      label.textContent = 'Не отправилось, попробуйте ещё раз';
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+    } catch (error) {
+      const message = error.name === 'AbortError'
+        ? 'Сервер не подтвердил получение заявки. Введённые данные остались в форме.'
+        : 'Не удалось подтвердить отправку. Данные остались в форме. Попробуйте ещё раз.';
+      showLeadStatus(message, null, { href: 'tel:+79966376396', label: 'Позвонить +7 996 637-63-96' });
+      return;
     } finally {
-      setTimeout(() => { label.textContent = orig; btn.disabled = false; }, 3500);
+      clearTimeout(timeout);
+      leadPending = false;
+      label.textContent = orig;
+      btn.disabled = false;
     }
+    form.reset();
+    updateTotal();
+    showLeadStatus('Заявка отправлена. Мы перезвоним.');
   });
 })();
