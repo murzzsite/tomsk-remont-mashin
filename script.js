@@ -48,19 +48,28 @@ function tagChecklistLead(lead) {
   }));
 
   /* phone mask */
-  $$('input[type="tel"]').forEach(input => {
-    input.addEventListener('input', e => {
-      let v = e.target.value.replace(/\D/g, '');
-      if (v.startsWith('8')) v = '7' + v.slice(1);
-      if (!v.startsWith('7')) v = '7' + v;
-      v = v.slice(0, 11);
-      let out = '+7';
-      if (v.length > 1) out += ' (' + v.slice(1, 4);
-      if (v.length >= 4) out += ') ' + v.slice(4, 7);
-      if (v.length >= 7) out += '-' + v.slice(7, 9);
-      if (v.length >= 9) out += '-' + v.slice(9, 11);
-      e.target.value = out;
-    });
+  // Preserve the full value during typing and paste. Format a complete local number on blur.
+  function leadPhoneValue(raw) {
+    const s = String(raw || '').trim();
+    if (!/^\+?[\d\s().–—-]+$/.test(s)) return '';
+    const digits = s.replace(/\D/g, '');
+    if (s.startsWith('+')) {
+      if (digits.startsWith('7')) return digits.length === 11 ? s : '';
+      return /^[1-9]\d{7,14}$/.test(digits) ? s : '';
+    }
+    if (/^[78]\d{10}$/.test(digits)) return '+7' + digits.slice(1);
+    if (/^[349]\d{9}$/.test(digits)) return '+7' + digits;
+    return '';
+  }
+  function finishLeadPhone(field) {
+    const phone = leadPhoneValue(field.value);
+    if (!phone) return;
+    if (!phone.startsWith('+7')) return;
+    const d = phone.replace(/\D/g, '');
+    field.value = '+7 (' + d.slice(1, 4) + ') ' + d.slice(4, 7) + '-' + d.slice(7, 9) + '-' + d.slice(9);
+  }
+  document.querySelectorAll('#leadForm input[name="phone"]').forEach(field => {
+    field.addEventListener('blur', () => finishLeadPhone(field));
   });
 
   /* данные сцены */
@@ -226,6 +235,9 @@ function tagChecklistLead(lead) {
   });
   form?.addEventListener('submit', async e => {
     e.preventDefault();
+    const phoneInput = e.currentTarget.elements.namedItem('phone');
+    const dial = leadPhoneValue(phoneInput.value);
+    if (dial && !phoneInput.value.trim().startsWith('+')) phoneInput.value = dial;
     if (leadPending) return;
     const btn = form.querySelector('button[type="submit"]');
     const label = $('span', btn);
@@ -234,8 +246,7 @@ function tagChecklistLead(lead) {
     if (payload._gotcha) return;
     const fields = form.elements;
     const contact = (payload.phone || '').trim();
-    const digits = contact.replace(/\D/g, '');
-    const validPhone = /^[+\d][\d ()-]*$/.test(contact) && digits.length === 11;
+    const validPhone = !!dial;
     payload.name = (payload.name || '').trim();
     if (!payload.name) return showLeadStatus('Укажите, как к вам обращаться.', fields.namedItem('name'));
     if (!validPhone) return showLeadStatus('Укажите номер телефона полностью.', fields.namedItem('phone'));
